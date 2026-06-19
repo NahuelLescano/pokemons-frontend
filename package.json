@@ -1,0 +1,14 @@
+{
+  "name": "poke-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild src/main.ts --bundle --outfile=dist/app.js --watch --servedir=.",
+    "build": "esbuild src/main.ts --bundle --outfile-dist/app.js --minify",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "typescript": "^6.0.3"
+  }
+}
