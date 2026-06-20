@@ -1,6 +1,6 @@
 # 🧬 Pokemon Manager
 
-Aplicación **frontend** en TypeScript/HTML/Bulma que usa la [API](https://github.com/NahuelLescano/pokemons-api-ts)
+Aplicación **frontend** en TypeScript/HTML/Bulma que usa la [API](https://github.com/NahuelLescano/pokemons-api-ts) de pokemons de pokemons.
 
 ---
 
