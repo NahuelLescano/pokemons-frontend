@@ -16,3 +16,27 @@ export interface Pokemon {
   rarity: PokemonRarity;
   deleted: boolean;
 }
+
+export interface CreatePokemonDto {
+  name: string;
+  type: PokemonType;
+  rarity: PokemonRarity;
+}
+
+export interface UpdatePokemonDto {
+  name: string;
+  type: PokemonType;
+  rarity: PokemonRarity;
+}
+
+export interface PatchPokemonDto {
+  name?: string;
+  type?: PokemonType;
+  rarity?: PokemonRarity;
+}
+
+export interface ApiResponse<T> {
+  message: string;
+  pokemon?: T;
+  pokemons?: T[];
+}
