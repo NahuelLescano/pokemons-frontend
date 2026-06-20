@@ -10,6 +10,13 @@ export const POKEMON_TYPES: PokemonType[] = [
   "Normal",
 ];
 
+export const POKEMON_RARITIES: string[] = [
+  "Common",
+  "Uncommon",
+  "Rare",
+  "Legendary",
+];
+
 export const TYPE_COLORS: Record<PokemonType, string> = {
   Fire: "type-fire",
   Water: "type-water",
