@@ -100,8 +100,6 @@ class App {
 
   private handleDelete(pokemon: Pokemon): void {
     this.pendingDeleteId = pokemon.id;
-    document.getElementById("delete-msg")!.textContent =
-      `¿Eliminar a <strong>${pokemon.name}</strong> (ID: ${pokemon.id})?`;
     this.deleteModal.classList.add("is-active");
   }
 
