@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/1.0.4/css/bulma.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/package@version/file"></script>
+  <script defer src="dist/app.js"></script>
+  <style>
+    .type-badge {
+      font-size: 0.75rem;
+      padding: 0.25em 0.5em;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .type-fire {
+      background: #fdd;
+      color: #c40;
+    }
+
+    .type-water {
+      background: #ddf;
+      color: #04c;
+    }
+
+    .type-grass {
+      background: #dfd;
+      color: #080;
+    }
+
+    .type-electric {
+      background: #ffd;
+      color: #a80;
+    }
+
+    .type-psychic {
+      background: #fdf;
+      color: #a0a;
+    }
+
+    .type-grass\/poison {
+      background: #efe;
+      color: #686;
+    }
+
+    .type-normal {
+      background: #eee;
+      color: #666;
+    }
+
+    .rarity-badge {
+      font-size: 0.75rem;
+      padding: 0.25em 0.5em;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .rarity-common {
+      background: #eee;
+      color: #666;
+    }
+
+    .rarity-uncommon {
+      background: #dfd;
+      color: #080;
+    }
+
+    .rarity-rare {
+      background: #ddf;
+      color: #04c;
+    }
+
+    .rarity-legendary {
+      background: #fdd;
+      color: #c40;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      min-width: 250px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .modal-card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .is-loading .button {
+      position: relative;
+      color: transparent !important;
+    }
+
+    .is-loading .button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1em;
+      height: 1em;
+      margin: -0.5em 0 0 -0.5em;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    table td,
+    table th {
+      vertical-align: middle;
+    }
+
+    .actions-cell {
+      white-space: nowrap;
+    }
+
+    .actions-cell .button {
+      margin-right: 0.25rem;
+    }
+  </style>
+  <title>Pokemon Manager</title>
+</head>
+
+<body>
+  <section class="section">
+    <div class="container">
+      <div class="columns is-vcentered mb-6">
+        <div class="column">
+          <h1 class="title is-3">🧬 Pokemon Manager</h1>
+        </div>
+        <div class="column has-text-right">
+          <button id="btn-create" class="button is-primary is-medium">
+            <span class="icon"><i class="fas fa-plus"></i></span>
+            <span>Nuevo Pokemon</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field has-addons mb-4">
+      <div class="control">
+        <label class="label">Filtrar por tipo:</label>
+      </div>
+      <div class="control is-expanded">
+        <div class="select">
+          <select id="filter-type">
+            <option value="">Todos los tipos</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped is-hoverable" id="pokemon-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Rareza</th>
+            <th class="actions-cell">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="pokemon-tbody">
+          <tr>
+            <td colspan="5" class="has-text-centered py-6">
+              <div class="loader"></div>
+              <p class="mt-2">Cargando...</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="empty-state" class="has-text-centered py-6" style="display: none;">
+      <p class="title is-5">No hay Pokemon</p>
+      <p class="subtitle">Hace clic en "Nuevo Pokemon" para agregar uno</p>
+    </div>
+  </section>
+
+  <div class="modal" id="modal-form">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p class="modal-card-title" id="modal-title">Nuevo Pokemon</p>
+        <button class="delete" id="modal-close" aria-label="close"></button>
+      </header>
+      <section class="modal-card-body">
+        <form id="pokemon-form">
+          <input type="hidden" id="pokemon-id">
+          <div class="field">
+            <label class="label">Nombre</label>
+            <div class="control">
+              <input class="input" id="input-name" placeholder="Ej: Pikachu" required maxlength="50">
+            </div>
+            <p class="help is-danger" id="error-name" style="display: none;"></p>
+          </div>
+          <div class="field">
+            <label class="label">Tipo</label>
+            <div class="control">
+              <div class="select is-fullwidth">
+                <select id="input-type" required>
+                  <option value="">Seleccionar tipo</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Rareza</label>
+            <div class="select is-fullwidth">
+              <select id="input-type" required>
+                <option value="">Seleccionar rareza</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </section>
+      <footer class="modal-card-foot">
+        <button class="button is-success" id="btn-save">
+          <span class="icon"><i class="fas fa-save"></i></span>
+          <span>Guardar</span>
+        </button>
+        <button class="button" id="btn-cancel">Cancelar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-delete">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p class="modal-card-title">Confirmar eliminación</p>
+        <button class="delete" id="modal-delete-close" aria-label="close"></button>
+      </header>
+      <section class="modal-card-body">
+        <p class="delete-msg">¿Estás seguro de eliminar este Pokémon?</p>
+      </section>
+      <footer class="modal-card-foot">
+        <button class="button is-danger" id="btn-confirm-delete">
+          <span class="icon"><i class="fas fa-trash"></i></span>
+          <span>Eliminar</span>
+        </button>
+        <button class="button" id="btn-cancel-delete">Cancelar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+</body>
+
+</html>
