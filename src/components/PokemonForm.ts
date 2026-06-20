@@ -37,7 +37,7 @@ export class PokemonForm {
 
     this.modal = document.getElementById("modal-form")!;
     this.form = document.getElementById("pokemon-form") as HTMLFormElement;
-    this.titleEl = document.getElementById("form-title")!;
+    this.titleEl = document.getElementById("modal-title")!;
     this.idInput = document.getElementById("pokemon-id") as HTMLInputElement;
     this.nameInput = document.getElementById("input-name") as HTMLInputElement;
     this.typeSelect = document.getElementById(
@@ -59,6 +59,7 @@ export class PokemonForm {
     this.mode = "create";
     this.editId = null;
     this.titleEl.textContent = "Nuevo Pokemon";
+    document.getElementById("span-save")!.textContent = ""
     this.saveBtn.querySelector("span")!.textContent = "Crear";
     this.form.reset();
     this.idInput.value = "";
@@ -71,7 +72,6 @@ export class PokemonForm {
     this.mode = "edit";
     this.editId = pokemon.id;
     this.titleEl.textContent = "Editar Pokemon";
-    this.saveBtn.querySelector("span")!.textContent = "Guardar";
     this.idInput.value = pokemon.id.toString();
     this.nameInput.value = pokemon.name;
     this.typeSelect.value = pokemon.type;
