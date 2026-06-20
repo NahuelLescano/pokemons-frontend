@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "esbuild src/main.ts --bundle --outfile=dist/app.js --watch --servedir=.",
-    "build": "esbuild src/main.ts --bundle --outfile-dist/app.js --minify",
+    "build": "esbuild src/main.ts --bundle --outfile=dist/app.js --minify",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
